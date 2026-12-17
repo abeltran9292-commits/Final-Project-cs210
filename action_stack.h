@@ -10,7 +10,7 @@ class ActionStack {
 public:
     void push(const std::string& action);
     std::string pop();
-    // TODO: connect records to reversible checkout commands.
+    bool empty() const;
 };
 
 #endif

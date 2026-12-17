@@ -10,9 +10,9 @@ class EquipmentTable {
 
 public:
     void insert(const Equipment& item);
+    bool remove(const std::string& id);
     bool contains(const std::string& id) const;
     void display(const std::string& id) const;
-    // TODO: add searches by category and filming location.
 };
 
 #endif

@@ -1,0 +1,19 @@
+Student Film Production Equipment and Location Planner
+
+Command:
+./film_planner --test
+
+Result:
+All 10 automated tests passed.
+
+Coverage:
+- Existing and missing equipment IDs
+- Linked-list membership
+- Empty category filtering
+- Insertion sort order
+- Equipment-tree category lookup
+- FIFO reservation order
+- LIFO action order
+- Direct graph connection
+- BFS shortest path
+- Hash-table removal

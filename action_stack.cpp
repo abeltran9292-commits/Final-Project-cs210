@@ -10,3 +10,7 @@ std::string ActionStack::pop() {
     actions.pop_back();
     return action;
 }
+
+bool ActionStack::empty() const {
+    return actions.empty();
+}

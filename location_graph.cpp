@@ -1,5 +1,7 @@
 #include "location_graph.h"
 #include <iostream>
+#include <algorithm>
+#include <queue>
 
 void LocationGraph::connect(const std::string& first, const std::string& second) {
     connections[first].push_back(second);
@@ -16,9 +18,31 @@ bool LocationGraph::hasConnection(const std::string& first, const std::string& s
 }
 
 void LocationGraph::displayRoute(const std::string& start, const std::string& destination) const {
-    if (hasConnection(start, destination)) {
-        std::cout << start << " -> " << destination << "\n";
-    } else {
-        std::cout << "Route search will be implemented in the next milestone.\n";
+    const auto path = shortestPath(start, destination);
+    if (path.empty()) { std::cout << "No route found.\n"; return; }
+    for (size_t i = 0; i < path.size(); ++i) {
+        if (i) std::cout << " -> ";
+        std::cout << path[i];
     }
+    std::cout << "\n";
+}
+
+std::vector<std::string> LocationGraph::shortestPath(const std::string& start, const std::string& destination) const {
+    if (!connections.count(start) || !connections.count(destination)) return {};
+    std::queue<std::string> pending;
+    std::unordered_map<std::string, std::string> parent;
+    pending.push(start);
+    parent[start] = "";
+    while (!pending.empty()) {
+        std::string current = pending.front(); pending.pop();
+        if (current == destination) break;
+        for (const auto& next : connections.at(current)) {
+            if (!parent.count(next)) { parent[next] = current; pending.push(next); }
+        }
+    }
+    if (!parent.count(destination)) return {};
+    std::vector<std::string> path;
+    for (std::string current = destination; !current.empty(); current = parent[current]) path.push_back(current);
+    std::reverse(path.begin(), path.end());
+    return path;
 }

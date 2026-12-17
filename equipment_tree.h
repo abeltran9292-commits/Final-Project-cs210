@@ -20,7 +20,7 @@ public:
     explicit EquipmentTree(const std::string& rootName);
     void addChild(const std::string& parent, const std::string& child);
     void display() const;
-    // TODO: add category deletion and equipment counts.
+    bool contains(const std::string& name);
 };
 
 #endif

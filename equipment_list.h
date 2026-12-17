@@ -3,6 +3,7 @@
 
 #include "equipment.h"
 #include <memory>
+#include <vector>
 
 class EquipmentList {
     struct Node {
@@ -14,8 +15,10 @@ class EquipmentList {
 
 public:
     void add(const Equipment& item);
+    bool remove(const std::string& id);
     bool contains(const std::string& id) const;
-    // TODO: implement equipment removal and availability filtering.
+    std::vector<Equipment> allSortedByName() const;
+    std::vector<Equipment> byCategory(const std::string& category) const;
 };
 
 #endif

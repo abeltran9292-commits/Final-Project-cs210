@@ -1,0 +1,16 @@
+Student Film Production Equipment and Location Planner Demo
+
+Command:
+./film_planner --demo
+
+Output:
+Media Lab -> Studio A -> Equipment Room -> Editing Suite
+CAM-001 | Canon DSLR Camera | Camera | Media Lab
+Reservation queued.
+Processing: Andres - CAM-001
+- Production Equipment
+  - Camera Gear
+    - DSLR Cameras
+  - Audio Gear
+    - Microphones
+  - Lighting Gear

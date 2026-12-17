@@ -28,3 +28,7 @@ void EquipmentTree::print(const Node* node, int depth) const {
 void EquipmentTree::display() const {
     print(root.get(), 0);
 }
+
+bool EquipmentTree::contains(const std::string& name) {
+    return find(root.get(), name) != nullptr;
+}

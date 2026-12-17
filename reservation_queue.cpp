@@ -10,3 +10,7 @@ std::string ReservationQueue::next() {
     requests.pop();
     return reservation;
 }
+
+bool ReservationQueue::empty() const {
+    return requests.empty();
+}

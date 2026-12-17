@@ -10,7 +10,7 @@ class ReservationQueue {
 public:
     void enqueue(const std::string& reservation);
     std::string next();
-    // TODO: add cancellation and priority production requests.
+    bool empty() const;
 };
 
 #endif
